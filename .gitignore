@@ -1,4 +1,4 @@
-# Python
+# Python / Backend
 __pycache__/
 *.py[cod]
 *$py.class
@@ -8,13 +8,12 @@ venv/
 env/
 ENV/
 .venv
-
-# Backend
 *.db
 *.sqlite3
 .env
+*.log
 
-# Flutter/Dart
+# Flutter / Dart
 .dart_tool/
 .flutter-plugins
 .flutter-plugins-dependencies
@@ -23,12 +22,16 @@ ENV/
 .pub/
 build/
 *.lock
+ios/
+android/
+*.iml
 
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
+*~
 
 # OS
 .DS_Store
@@ -37,3 +40,4 @@ Thumbs.db
 # Secrets
 *.pem
 *.key
+*.crt

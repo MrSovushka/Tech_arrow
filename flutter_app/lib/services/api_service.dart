@@ -3,17 +3,18 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class ApiService extends ChangeNotifier {
-  // Для localhost на том же компьютере
   final _dio = Dio(BaseOptions(baseUrl: "http://localhost:8000"));
   final _storage = const FlutterSecureStorage();
   String? token;
   List<dynamic> subs = [];
   Map<String, dynamic> analytics = {};
 
-  ApiService() { 
-    _loadToken(); 
+  // Конструктор
+  ApiService() {
+    _loadToken();
   }
 
+  // Загрузка токена при старте
   Future<void> _loadToken() async {
     token = await _storage.read(key: "token");
     if (token != null) {
@@ -23,6 +24,7 @@ class ApiService extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Вход
   Future<bool> login(String email, String password) async {
     try {
       final r = await _dio.post("/login", data: {"email": email, "password": password});
@@ -38,6 +40,7 @@ class ApiService extends ChangeNotifier {
     }
   }
 
+  // Регистрация
   Future<bool> register(String email, String password) async {
     try {
       final r = await _dio.post("/register", data: {"email": email, "password": password});
@@ -52,14 +55,16 @@ class ApiService extends ChangeNotifier {
     }
   }
 
+  // Выход
   Future<void> logout() async {
     await _storage.delete(key: "token");
-    token = null; 
-    subs = []; 
+    token = null;
+    subs = [];
     analytics = {};
     notifyListeners();
   }
 
+  // Получить список подписок
   Future<void> fetchSubs() async {
     try {
       final r = await _dio.get("/subscriptions");
@@ -70,16 +75,25 @@ class ApiService extends ChangeNotifier {
     }
   }
 
+  // Добавить подписку
   Future<void> addSub(Map<String, dynamic> data) async {
     await _dio.post("/subscriptions", data: data);
     await fetchSubs();
   }
 
+  // ✅ Обновить подписку (исправлено!)
+  Future<void> updateSub(int id, Map<String, dynamic> data) async {
+    await _dio.put("/subscriptions/$id", data: data);
+    await fetchSubs();
+  }
+
+  // Удалить подписку
   Future<void> deleteSub(int id) async {
     await _dio.delete("/subscriptions/$id");
     await fetchSubs();
   }
 
+  // Получить аналитику
   Future<void> fetchAnalytics() async {
     try {
       final r = await _dio.get("/analytics");
